@@ -5,7 +5,7 @@ Repository difokuskan untuk workflow riset/notebook: preprocessing, fine-tuning,
 
 ---
 
-## 🎯 Tujuan Proyek
+## Tujuan Proyek
 
 - Membangun model klasifikasi berita **hoax vs fakta** berbasis IndoBERT.
 - Menjalankan evaluasi model (termasuk skenario cross-validation/cross-temporal sesuai notebook).
@@ -14,7 +14,7 @@ Repository difokuskan untuk workflow riset/notebook: preprocessing, fine-tuning,
 
 ---
 
-## 📁 Struktur Repository
+## Struktur Repository
 
 ```text
 .
@@ -38,7 +38,7 @@ Keterangan:
 
 ---
 
-## ⚙️ Kebutuhan Environment
+## Kebutuhan Environment
 
 Disarankan menggunakan Python **3.9+** dan virtual environment.
 
@@ -58,7 +58,7 @@ Jika belum ada `requirements.txt`, install manual sesuai import pada notebook.
 
 ---
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
 1. Clone repository:
    ```bash
@@ -85,42 +85,3 @@ Jika belum ada `requirements.txt`, install manual sesuai import pada notebook.
 5. Buka notebook utama:
    - `notebooks/main/indobert_shap_end_to_end.ipynb`
    - atau versi revisi di folder yang sama.
-
----
-
-## 🧪 Catatan Data & Evaluasi
-
-Untuk mode **evaluasi** (menghitung metrik seperti accuracy/F1), data uji harus memiliki kolom label (contoh: `label`, `is_hoax`, `hoax`, `kelas`, atau yang dikenali fungsi inferensi label di notebook).
-
-Jika data uji **tidak memiliki kolom label**:
-- dataset hanya bisa digunakan untuk **inference/prediksi**,
-- bukan untuk evaluasi supervised.
-
-Contoh kasus yang pernah muncul:
-- `Data_uji.csv` hanya berisi kolom seperti `ID`, `tanggal`, `judul`, `narasi`, `nama file gambar`, sehingga evaluasi gagal karena tidak ada ground truth.
-
----
-
-## 🔍 Alur Eksperimen (High-Level)
-
-1. Load dan pembersihan data.
-2. Tokenisasi dengan tokenizer IndoBERT.
-3. Fine-tuning model klasifikasi.
-4. Evaluasi model pada split/setting yang dipilih.
-5. Analisis interpretasi prediksi dengan SHAP.
-6. Simpan hasil eksperimen/log.
-
----
-
-## 📌 Praktik yang Disarankan
-
-- Tambahkan validasi skema dataset di awal notebook (fail-fast).
-- Pisahkan mode `evaluation` dan `inference-only` dengan jelas.
-- Simpan output eksperimen terstruktur per-run/fold.
-- Hindari menyimpan file besar yang tidak perlu ke git.
-
----
-
-## 👤 Author
-
-Repository owner: [rezzz59](https://github.com/rezzz59)
